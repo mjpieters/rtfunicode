@@ -11,7 +11,7 @@ from struct import unpack
 # group. Valid surrogate pairs are supported too.
 _charescape = re.compile(
     "([\x00-\x1f\\\\{}\x80-\ud7ff\ue000-\uffff])|"
-    "([\U00010000-\U0001ffff]|[\ud800-\udbff][\udc00-\udfff])"
+    "([\U00010000-\U0010ffff]|[\ud800-\udbff][\udc00-\udfff])"
 )
 
 
