@@ -29,6 +29,11 @@ class RTFUnicodeTests(unittest.TestCase):
         testChar = "\U00010196"
         self._compare(testChar, b"\\u-10240?\\u-8810?")
 
+    def testBeyondSMP(self):
+        # The supplementary planes run up to U+10FFFF, not just U+1FFFF.
+        self._compare("\U00020000", b"\\u-10176?\\u-9216?")
+        self._compare("\U0010ffff", b"\\u-9217?\\u-8193?")
+
 
 if __name__ == "__main__":
     unittest.main()
