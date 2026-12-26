@@ -41,7 +41,7 @@ This project uses [`uv`](https://docs.astral.sh/uv/) to handle Python dependenci
 
 ### Linting and formatting
 
-While PRs and commits on GitHub are checked for linting and formatting issues, it's easier to check for issues locally first. After running `uv sync`, run `uv run pre-commit install` to install [pre-commit](https://pre-commit.com/) hooks that will run these tools and format your changes automatically on commits. These hooks also run `uv sync` whenever your working tree changes.
+While PRs and commits on GitHub are checked for linting and formatting issues, it's easier to check for issues locally first. After running `uv sync`, run `uv run prek install` to install [prek](https://prek.j178.dev/) hooks that will run these tools and format your changes automatically on commits. These hooks also run `uv sync` whenever your working tree changes. Or use the provided configuration for [taskfile](https://taskfile.dev/) and run `task dev:install-prek`.
 
 ### Testing
 
