@@ -1,5 +1,9 @@
 # Changelog for rtfunicode
 
+## 2.4 (tbd)
+
+* Correct Unicode range to include all of the Unicode standard (jenam977-dot).
+
 ## 2.3 (2026-01-17)
 
 * Drop support for Python 3.9 again.

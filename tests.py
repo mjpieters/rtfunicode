@@ -26,11 +26,7 @@ class RTFUnicodeTests(unittest.TestCase):
         # RTF 1.9.1 (Word 2007), page 115 states that surrogate pairs are
         # supported in math text-run groups; experimentation with Word shows
         # they can exist outside of these too.
-        testChar = "\U00010196"
-        self._compare(testChar, b"\\u-10240?\\u-8810?")
-
-    def testBeyondSMP(self):
-        # The supplementary planes run up to U+10FFFF, not just U+1FFFF.
+        self._compare("\U00010196", b"\\u-10240?\\u-8810?")
         self._compare("\U00020000", b"\\u-10176?\\u-9216?")
         self._compare("\U0010ffff", b"\\u-9217?\\u-8193?")
 
