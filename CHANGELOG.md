@@ -3,6 +3,7 @@
 ## 2.4 (tbd)
 
 * Correct Unicode range to include all of the Unicode standard (jenam977-dot).
+* Encode explicit UTF-16 surrogate pairs without raising UnicodeEncodeError (LinHoMo).
 
 ## 2.3 (2026-01-17)
 

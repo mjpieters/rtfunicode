@@ -19,8 +19,8 @@ def _replace(match: re.Match[str]) -> str:
     # Convert codepoint into a signed integer
     char = match.group(1)
     if not char:
-        # Encoding to UTF-16 is the simplest path to supporting surrogates.
-        encoded = match.group(2).encode("utf-16-le")
+        # Group 2 matches a non-BMP character or an explicit surrogate pair.
+        encoded = match.group(2).encode("utf-16-le", "surrogatepass")
         cp1, cp2 = unpack("<hh", encoded)
         # Microsoft RTF 1.9.1 specification (Word 2007), page 115, all
         # surrogates must be wrapped in a {/mr...} math text-run group.

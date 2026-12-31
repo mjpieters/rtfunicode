@@ -30,6 +30,14 @@ class RTFUnicodeTests(unittest.TestCase):
         self._compare("\U00020000", b"\\u-10176?\\u-9216?")
         self._compare("\U0010ffff", b"\\u-9217?\\u-8193?")
 
+    def testSurrogatePair(self):
+        self._compare("\ud83d\ude00", b"\\u-10179?\\u-8704?")
+
+    def testUnpairedSurrogates(self):
+        for char in ("\ud83d", "\ude00"):
+            with self.assertRaises(UnicodeEncodeError):
+                char.encode("rtfunicode")
+
 
 if __name__ == "__main__":
     unittest.main()
